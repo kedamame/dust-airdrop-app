@@ -21,28 +21,9 @@ const nextConfig = {
     ];
   },
   webpack: (config, { isServer }) => {
-    // @farcaster/frame-sdkが存在しない場合でもエラーを発生させない
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      '@farcaster/frame-sdk': false,
-    };
-    
-    // オプショナルなパッケージを外部として扱う
-    config.resolve.fallback = {
-      ...config.resolve.fallback,
-      '@farcaster/frame-sdk': false,
-    };
-    
-    // IgnorePluginを使用して@farcaster/frame-sdkを無視
     const webpack = require('webpack');
-    config.plugins.push(
-      new webpack.IgnorePlugin({
-        resourceRegExp: /^@farcaster\/frame-sdk$/,
-        contextRegExp: /./, // すべてのコンテキストで無視
-      })
-    );
     
-    // NormalModuleReplacementPluginを使用して空のモジュールに置き換え
+    // @farcaster/frame-sdkが見つからない場合、スタブモジュールに置き換え
     config.plugins.push(
       new webpack.NormalModuleReplacementPlugin(
         /^@farcaster\/frame-sdk$/,
