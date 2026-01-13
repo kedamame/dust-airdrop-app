@@ -24,7 +24,7 @@ type FarcasterSDK = {
   };
 };
 
-// SDKを動的にインポートする関数（ビルド時には実行されない）
+// SDKを読み込む関数
 async function loadSDK(): Promise<FarcasterSDK | null> {
   // クライアントサイドでのみ実行
   if (typeof window === 'undefined') {
@@ -32,14 +32,11 @@ async function loadSDK(): Promise<FarcasterSDK | null> {
   }
 
   try {
-    // 動的インポートを使用（パッケージがない場合はエラーをキャッチ）
-    // 文字列を変数に格納してから動的インポート（ビルド時に解決されないようにする）
-    const sdkPath = '@farcaster/frame-sdk';
-    // @ts-ignore - パッケージが存在しない可能性があるため
-    const sdkModule = await import(/* webpackIgnore: true */ sdkPath);
+    // 動的インポートを使用（クライアントサイドでのみ実行）
+    const sdkModule = await import('@farcaster/frame-sdk');
     return sdkModule.default || sdkModule;
   } catch {
-    // パッケージがインストールされていない場合はnullを返す
+    // パッケージが利用できない場合はnullを返す
     return null;
   }
 }
