@@ -21,16 +21,11 @@ const nextConfig = {
     ];
   },
   webpack: (config, { isServer }) => {
-    const webpack = require('webpack');
-    
-    // @farcaster/frame-sdkが見つからない場合、スタブモジュールに置き換え
-    config.plugins.push(
-      new webpack.NormalModuleReplacementPlugin(
-        /^@farcaster\/frame-sdk$/,
-        require.resolve('./lib/farcaster-stub.js')
-      )
-    );
-    
+    // @farcaster/frame-sdkへの参照をスタブモジュールに置き換え
+    config.resolve = config.resolve || {};
+    config.resolve.alias = config.resolve.alias || {};
+    config.resolve.alias['@farcaster/frame-sdk'] = require('path').resolve(__dirname, 'lib/farcaster-stub.js');
+
     return config;
   },
 };
