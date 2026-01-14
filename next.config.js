@@ -20,11 +20,14 @@ const nextConfig = {
       },
     ];
   },
-  webpack: (config, { isServer }) => {
-    // @farcaster/frame-sdkへの参照をスタブモジュールに置き換え
-    config.resolve = config.resolve || {};
-    config.resolve.alias = config.resolve.alias || {};
-    config.resolve.alias['@farcaster/frame-sdk'] = require('path').resolve(__dirname, 'lib/farcaster-stub.js');
+  webpack: (config) => {
+    // Node.js built-in modulesをポリフィルしない
+    config.resolve.fallback = {
+      ...config.resolve.fallback,
+      fs: false,
+      net: false,
+      tls: false,
+    };
 
     return config;
   },

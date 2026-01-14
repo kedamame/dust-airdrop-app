@@ -13,7 +13,7 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { WalletConnect } from '@/components/WalletConnect';
 import { NetworkSwitcher } from '@/components/NetworkSwitcher';
 import { useAccount, useChainId } from 'wagmi';
-import { useFarcasterSDK } from '@/hooks/useFarcasterSDK';
+import { useMiniApp } from '@/hooks/useMiniApp';
 import { useTrashNFT, useResolveAddress } from '@/hooks/useTrashNFT';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTranslations, translations } from '@/lib/i18n';
@@ -68,7 +68,7 @@ export default function Home() {
   // 投げた回数（初期値は0、クライアントサイドでローカルストレージから読み込む）
   const [throwCount, setThrowCount] = useState(0);
   const [isThrowCountLoaded, setIsThrowCountLoaded] = useState(false);
-  const { context } = useFarcasterSDK();
+  const { context } = useMiniApp();
   
   // クライアントサイドでローカルストレージから投げた回数を読み込む
   useEffect(() => {
