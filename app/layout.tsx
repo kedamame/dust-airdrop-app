@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     'fc:frame:image': '/og-image.png',
     'fc:frame:button:1': '🗑️ ゴミを投げる',
     'fc:frame:post_url': '/api/frame',
+    'base:app_id': '6975ac8b3a92926b661fd463',
   },
 };
 
