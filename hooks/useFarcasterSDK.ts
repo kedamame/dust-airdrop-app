@@ -34,7 +34,14 @@ async function loadSDK(): Promise<FarcasterSDK | null> {
   try {
     // 動的インポートを使用（クライアントサイドでのみ実行）
     const sdkModule = await import('@farcaster/frame-sdk');
-    return sdkModule.default || sdkModule;
+    const sdk = sdkModule.default || sdkModule;
+
+    // スタブモジュールかどうかをチェック（contextがPromiseかどうかで判断）
+    if (!sdk || !sdk.context || !sdk.actions) {
+      return null;
+    }
+
+    return sdk as FarcasterSDK;
   } catch {
     // パッケージが利用できない場合はnullを返す
     return null;
@@ -120,7 +127,7 @@ export function useFarcasterSDK() {
       // フォールバック: 新しいタブで開く
       window.open(url, '_blank');
     }
-  }, []);
+  }, [sdk]);
 
   const close = useCallback(async () => {
     if (!sdk) {
@@ -132,7 +139,7 @@ export function useFarcasterSDK() {
     } catch (err) {
       console.error('Failed to close:', err);
     }
-  }, []);
+  }, [sdk]);
 
   return {
     isReady,

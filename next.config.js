@@ -20,17 +20,15 @@ const nextConfig = {
       },
     ];
   },
-  webpack: (config, { isServer }) => {
-    const webpack = require('webpack');
-    
-    // @farcaster/frame-sdkが見つからない場合、スタブモジュールに置き換え
-    config.plugins.push(
-      new webpack.NormalModuleReplacementPlugin(
-        /^@farcaster\/frame-sdk$/,
-        require.resolve('./lib/farcaster-stub.js')
-      )
-    );
-    
+  webpack: (config) => {
+    // Node.js built-in modulesをポリフィルしない
+    config.resolve.fallback = {
+      ...config.resolve.fallback,
+      fs: false,
+      net: false,
+      tls: false,
+    };
+
     return config;
   },
 };
